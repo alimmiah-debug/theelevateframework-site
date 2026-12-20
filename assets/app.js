@@ -158,8 +158,8 @@
     // Precompute 3 interlocking 3D rings + orbital nodes
     const rings = [
       { radius: 258, segments: 96, tiltX: 0.92, tiltY: 0.25, speed: 0.16, color: "rgba(255,255,255,0.22)", width: 1.25 },
-      { radius: 202, segments: 84, tiltX: -0.68, tiltY: 0.72, speed: -0.22, color: "rgba(230,57,70,0.58)", width: 1.6 },
-      { radius: 326, segments: 112, tiltX: 1.24, tiltY: -0.45, speed: 0.09, color: "rgba(255,255,255,0.11)", width: 1.0 }
+      { radius: 202, segments: 84, tiltX: -0.68, tiltY: 0.72, speed: -0.22, color: "rgba(0,200,227,0.58)", width: 1.6 },
+      { radius: 326, segments: 112, tiltX: 1.24, tiltY: -0.45, speed: 0.09, color: "rgba(59,98,255,0.34)", width: 1.15 }
     ];
 
     const nodes = [];
@@ -221,9 +221,9 @@
 
       // Soft architectural core glow
       const coreGrad = ctx.createRadialGradient(cx, cy, 8, cx, cy, 290 * scale);
-      coreGrad.addColorStop(0, "rgba(230, 57, 70, 0.14)");
-      coreGrad.addColorStop(0.45, "rgba(230, 57, 70, 0.03)");
-      coreGrad.addColorStop(1, "rgba(7, 8, 11, 0)");
+      coreGrad.addColorStop(0, "rgba(0, 200, 227, 0.14)");
+      coreGrad.addColorStop(0.45, "rgba(0, 200, 227, 0.03)");
+      coreGrad.addColorStop(1, "rgba(11, 13, 15, 0)");
       ctx.fillStyle = coreGrad;
       ctx.fillRect(0, 0, w, h);
 
@@ -279,7 +279,7 @@
             ctx.moveTo(a.sx, a.sy);
             ctx.lineTo(b.sx, b.sy);
             ctx.strokeStyle = (a.isAccent || b.isAccent)
-              ? "rgba(230, 57, 70, " + (alpha * 1.4).toFixed(3) + ")"
+              ? "rgba(0, 200, 227, " + (alpha * 1.4).toFixed(3) + ")"
               : "rgba(255, 255, 255, " + alpha.toFixed(3) + ")";
             ctx.lineWidth = 0.8;
             ctx.stroke();
@@ -294,7 +294,7 @@
         ctx.beginPath();
         ctx.arc(p.sx, p.sy, rad, 0, Math.PI * 2);
         ctx.fillStyle = p.isAccent
-          ? "rgba(230, 57, 70, " + alpha.toFixed(2) + ")"
+          ? "rgba(0, 200, 227, " + alpha.toFixed(2) + ")"
           : "rgba(245, 244, 240, " + (alpha * 0.78).toFixed(2) + ")";
         ctx.fill();
       }
@@ -346,11 +346,11 @@
     signalNodes.forEach(function (node, i) {
       const circles = node.querySelectorAll("circle");
       if (circles[0]) {
-        circles[0].setAttribute("stroke", i <= safeIdx ? "#E63946" : "rgba(255,255,255,0.22)");
+        circles[0].setAttribute("stroke", i <= safeIdx ? "#00C8E3" : "rgba(255,255,255,0.22)");
         circles[0].setAttribute("stroke-width", i === safeIdx ? "2.2" : "1.5");
       }
       if (circles[1]) {
-        circles[1].setAttribute("fill", i <= safeIdx ? "#F5F4F0" : "#9BA1B0");
+        circles[1].setAttribute("fill", i <= safeIdx ? "#F5F5F2" : "#C7CDD3");
       }
     });
   }
