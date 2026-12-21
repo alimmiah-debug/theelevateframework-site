@@ -551,19 +551,129 @@
           </div>
         </div>
 
-        <!-- Brand enquiry form (GoHighLevel) -->
+        <!-- Brand / creator enquiry forms (GoHighLevel) -->
         <div class="enquiry-block" id="brand-enquiry">
           <div class="enquiry-head">
             <div class="eyebrow">
               <span class="eyebrow-dot" aria-hidden="true"></span>
-              <span>Brand Enquiry</span>
+              <span>Brand &amp; Creator Enquiry</span>
             </div>
-            <h2 class="contact-title">Brands: tell us what you <em class="serif-italic">need.</em></h2>
+            <h2 class="contact-title">Are you a brand or a <em class="serif-italic">creator?</em></h2>
           </div>
-          <div class="enquiry-form-frame">
-            <iframe src="https://api.leadconnectorhq.com/widget/form/c5gxI1ZpnwSVWO3d3HZP" style="width:100%;height:100%;min-height:1100px;border:none;border-radius:12px" id="inline-c5gxI1ZpnwSVWO3d3HZP" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="Brand Enquiry - The Elevate Framework" data-height="1098" data-layout-iframe-id="inline-c5gxI1ZpnwSVWO3d3HZP" data-form-id="c5gxI1ZpnwSVWO3d3HZP" data-cookie-consent="true" data-cookie-consent-provider="auto" title="Brand Enquiry - The Elevate Framework"></iframe>
+
+          <div class="enquiry-tabs" role="tablist" aria-label="Choose whether you are a brand or a creator">
+            <button class="enquiry-tab" type="button" role="tab" id="tab-brand" aria-controls="panel-brand" aria-selected="true" tabindex="0" data-tab="brand">I&rsquo;m a brand</button>
+            <button class="enquiry-tab" type="button" role="tab" id="tab-creator" aria-controls="panel-creator" aria-selected="false" tabindex="-1" data-tab="creator">I&rsquo;m a creator</button>
+          </div>
+
+          <div class="enquiry-panels">
+            <div class="enquiry-panel" role="tabpanel" id="panel-brand" aria-labelledby="tab-brand" tabindex="0">
+              <p class="enquiry-line">Tell us about your brand and we&rsquo;ll match you with fitness and combat sports creators.</p>
+              <div class="enquiry-form-frame">
+                <iframe src="https://api.leadconnectorhq.com/widget/form/c5gxI1ZpnwSVWO3d3HZP" style="width:100%;height:100%;min-height:1100px;border:none;border-radius:12px" id="inline-c5gxI1ZpnwSVWO3d3HZP" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="Brand Enquiry - The Elevate Framework" data-height="1098" data-layout-iframe-id="inline-c5gxI1ZpnwSVWO3d3HZP" data-form-id="c5gxI1ZpnwSVWO3d3HZP" data-cookie-consent="true" data-cookie-consent-provider="auto" title="Brand Enquiry - The Elevate Framework"></iframe>
+              </div>
+            </div>
+
+            <div class="enquiry-panel is-inactive" role="tabpanel" id="panel-creator" aria-labelledby="tab-creator" tabindex="0">
+              <span class="enquiry-anchor" id="enquiry-creator" aria-hidden="true"></span>
+              <p class="enquiry-line">Apply to be matched with brands in fitness and combat sports.</p>
+              <div class="enquiry-form-frame">
+                <iframe src="https://api.leadconnectorhq.com/widget/form/J8ciuOmDgJycAmAT9AOK" style="width:100%;height:100%;border:none;border-radius:12px" id="inline-J8ciuOmDgJycAmAT9AOK" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="Creator Application - The Elevate Framework" data-height="1098" data-layout-iframe-id="inline-J8ciuOmDgJycAmAT9AOK" data-form-id="J8ciuOmDgJycAmAT9AOK" data-cookie-consent="true" data-cookie-consent-provider="auto" title="Creator Application - The Elevate Framework"></iframe>
+              </div>
+            </div>
           </div>
           <script src="https://link.msgsndr.com/js/form_embed.js"></script>
+          <script>
+          (function () {
+            var block = document.getElementById('brand-enquiry');
+            if (!block) return;
+            var tabs = Array.prototype.slice.call(block.querySelectorAll('.enquiry-tab'));
+            var panels = {
+              brand: document.getElementById('panel-brand'),
+              creator: document.getElementById('panel-creator')
+            };
+
+            // The GoHighLevel embed script sizes each iframe from inside the form.
+            // When a form was hidden, nudge it to report its height again.
+            function refreshFrame(panel) {
+              var frame = panel.querySelector('iframe');
+              if (!frame) return;
+              try { window.dispatchEvent(new Event('resize')); } catch (e) {}
+              try {
+                if (frame.iFrameResizer && typeof frame.iFrameResizer.resize === 'function') {
+                  frame.iFrameResizer.resize();
+                }
+              } catch (e) {}
+            }
+
+            function select(name, focusTab) {
+              if (!panels[name]) name = 'brand';
+              tabs.forEach(function (tab) {
+                var on = tab.getAttribute('data-tab') === name;
+                tab.setAttribute('aria-selected', on ? 'true' : 'false');
+                tab.tabIndex = on ? 0 : -1;
+                if (on && focusTab) tab.focus();
+              });
+              Object.keys(panels).forEach(function (key) {
+                var on = key === name;
+                panels[key].classList.toggle('is-inactive', !on);
+                if (on) panels[key].removeAttribute('inert');
+                else panels[key].setAttribute('inert', '');
+              });
+              window.requestAnimationFrame(function () {
+                refreshFrame(panels[name]);
+                setTimeout(function () { refreshFrame(panels[name]); }, 300);
+              });
+            }
+
+            function setHash(name) {
+              var hash = name === 'creator' ? '#enquiry-creator' : '#enquiry';
+              if (window.location.hash !== hash && window.history && history.replaceState) {
+                history.replaceState(null, '', hash);
+              }
+            }
+
+            function scrollToBlock() {
+              var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+              block.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+            }
+
+            tabs.forEach(function (tab, i) {
+              tab.addEventListener('click', function () {
+                var name = tab.getAttribute('data-tab');
+                select(name);
+                setHash(name);
+              });
+              tab.addEventListener('keydown', function (e) {
+                var next = null;
+                if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % tabs.length;
+                else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + tabs.length) % tabs.length;
+                else if (e.key === 'Home') next = 0;
+                else if (e.key === 'End') next = tabs.length - 1;
+                if (next === null) return;
+                e.preventDefault();
+                var name = tabs[next].getAttribute('data-tab');
+                select(name, true);
+                setHash(name);
+              });
+            });
+
+            function fromHash(isLoad) {
+              var h = window.location.hash;
+              if (h === '#enquiry-creator') {
+                select('creator');
+                // The browser cannot scroll to a hidden anchor reliably, so scroll to the block.
+                setTimeout(scrollToBlock, isLoad ? 150 : 0);
+              } else if (h === '#enquiry') {
+                select('brand');
+              }
+            }
+            window.addEventListener('hashchange', function () { fromHash(false); });
+            if (document.readyState === 'complete') fromHash(true);
+            else window.addEventListener('load', function () { fromHash(true); });
+            select(window.location.hash === '#enquiry-creator' ? 'creator' : 'brand');
+          })();
+          </script>
         </div>
       </div>
     </section>

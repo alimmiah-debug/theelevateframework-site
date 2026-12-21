@@ -1707,3 +1707,120 @@ html.reduced-motion *::after {
     padding: 24px 14px;
   }
 }
+
+/* ==========================================================================
+   BRAND / CREATOR ENQUIRY CHOICE
+   ========================================================================== */
+
+.enquiry-tabs {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  width: 100%;
+  max-width: 460px;
+  padding: 6px;
+  margin-bottom: clamp(20px, 3vw, 28px);
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: var(--specular);
+}
+
+.enquiry-tab {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  min-height: 48px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: -0.015em;
+  color: var(--ink-secondary);
+  background: transparent;
+  transition: background-color 0.3s var(--ease-out-expo),
+              color 0.3s var(--ease-out-expo),
+              box-shadow 0.3s var(--ease-out-expo);
+}
+
+.enquiry-tab:hover:not([aria-selected="true"]) {
+  color: var(--ink-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.enquiry-tab[aria-selected="true"] {
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 10px 30px -10px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.enquiry-panels {
+  position: relative;
+}
+
+/* Inactive panel stays laid out (so the embedded form can measure itself)
+   but is invisible and out of the way. */
+.enquiry-panel.is-inactive {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* The GoHighLevel embed script sets visibility:visible on the iframe itself,
+   so hide the iframe explicitly too. */
+.enquiry-panel.is-inactive iframe {
+  visibility: hidden !important;
+}
+
+.enquiry-panel:focus {
+  outline: none;
+}
+
+.enquiry-panel:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: 8px;
+}
+
+.enquiry-anchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+}
+
+/* The creator form is shorter than the brand form, so don't force the
+   brand form's minimum height on it. The embed script sets its real height. */
+#inline-J8ciuOmDgJycAmAT9AOK {
+  min-height: 560px;
+}
+
+.enquiry-line {
+  margin: 0 0 16px;
+  max-width: 62ch;
+  color: var(--ink-secondary);
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 480px) {
+  .enquiry-tabs {
+    max-width: none;
+  }
+
+  .enquiry-tab {
+    padding: 12px 8px;
+    font-size: 0.95rem;
+  }
+
+  .enquiry-line {
+    font-size: 0.98rem;
+  }
+}
