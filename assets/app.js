@@ -399,6 +399,8 @@
   function initMotionStack() {
     if (!motionEnabled || settledMode) return;
 
+    // Motion upgrade: Lenis smooth scroll still runs; the upgrade script owns the reveals
+
     // Lenis smooth scroll
     if (typeof window.Lenis === "function") {
       lenisInstance = new window.Lenis({
@@ -429,7 +431,7 @@
     }
 
     // GSAP + ScrollTrigger
-    if (window.gsap && window.ScrollTrigger) {
+    if (window.gsap && window.ScrollTrigger && !window.__mxUpgrade) {
       const gsap = window.gsap;
       const ScrollTrigger = window.ScrollTrigger;
       gsap.registerPlugin(ScrollTrigger);
