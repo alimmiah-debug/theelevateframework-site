@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://theelevateframework.com/sitemap.xml
