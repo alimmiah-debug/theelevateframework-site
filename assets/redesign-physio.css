@@ -1,5 +1,5 @@
 /* ==========================================================================
-   The Elevate Framework — redesign preview following the Physio site's
+   The Elevate Framework — redesign following the Physio site's
    layout, section order and flow. Elevate colours, fonts and logo kept.
    Scoped to body.rd (homepage only). Other pages are untouched.
    ========================================================================== */
@@ -467,3 +467,10 @@ body.rd .rd-footer__bottom .footer-legal { color: var(--ink-muted); font-size: 0
   }
   body.rd .rd-steps .process-track-fill { display: none; }
 }
+
+/* ---------- Subpages: same header and footer as the redesigned homepage ---------- */
+@media (max-width: 760px) {
+  /* The subpages now have the mobile menu, so hide the header Contact button like the homepage */
+  body.legal-page.rd .header-actions .btn-primary { display: none; }
+}
+body.legal-page.rd .rd-footer__col a[aria-current="page"] { color: var(--accent); }

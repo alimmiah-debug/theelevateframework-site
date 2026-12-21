@@ -178,15 +178,6 @@
 /* Footer logo settles in */
 .mx-on .footer-logo.mx-reveal { transform: translate3d(0, 20px, 0) scale(0.96); }
 
-/* Preview badge (preview only, removed before going live) */
-.mx-preview-badge {
-  position: fixed; right: 14px; bottom: 14px; z-index: 999;
-  font: 500 11px/1 "JetBrains Mono", ui-monospace, monospace;
-  letter-spacing: 0.08em; text-transform: uppercase;
-  color: #111315; background: #00C8E3; padding: 7px 10px; border-radius: 999px;
-  box-shadow: 0 6px 20px rgba(0,0,0,.4); pointer-events: none; opacity: .92;
-}
-
 /* ---------- Reduced motion: show everything, move nothing ---------- */
 html.reduced-motion .mx-reveal, html.reduced-motion .mx-card, html.reduced-motion .mx-row,
 html.reduced-motion .tl-inner, html.reduced-motion .ml-in,

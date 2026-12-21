@@ -30,6 +30,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/styles.css">
   <link rel="stylesheet" href="/assets/legal.css">
+  <link rel="stylesheet" href="/assets/redesign-physio.css">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -119,7 +120,7 @@
 }
   </script>
 </head>
-<body class="legal-page">
+<body class="legal-page rd">
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-header" id="site-header">
@@ -131,10 +132,12 @@
 
       <nav class="primary-nav" aria-label="Primary navigation">
         <ul class="nav-links">
-          <li><a href="/#brands">Brands</a></li>
-          <li><a href="/#creators">Creators</a></li>
-          <li><a href="/#services">Services</a></li>
-          <li><a href="/#process">How It Works</a></li>
+          <li><a href="/#challenge">The challenge</a></li>
+          <li><a href="/#process">How it works</a></li>
+          <li><a href="/#services">What we do</a></li>
+          <li><a href="/#brands">Who we work with</a></li>
+          <li><a href="/#why-us">Fees</a></li>
+          <li><a href="/#faq">FAQ</a></li>
         </ul>
       </nav>
 
@@ -143,9 +146,41 @@
           <span class="btn-label">Contact Us</span>
           <span class="btn-dot" aria-hidden="true"></span>
         </a>
+
+        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer" id="menu-toggle">
+          <span class="menu-line menu-line-1" aria-hidden="true"></span>
+          <span class="menu-line menu-line-2" aria-hidden="true"></span>
+        </button>
       </div>
     </div>
   </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <div class="mobile-drawer-kicker">Navigation</div>
+      <nav aria-label="Mobile navigation">
+        <ul class="drawer-nav-list">
+          <li><a href="/#challenge" class="drawer-link"><span class="drawer-idx">01</span><span>The challenge</span></a></li>
+          <li><a href="/#process" class="drawer-link"><span class="drawer-idx">02</span><span>How it works</span></a></li>
+          <li><a href="/#services" class="drawer-link"><span class="drawer-idx">03</span><span>What we do</span></a></li>
+          <li><a href="/#brands" class="drawer-link"><span class="drawer-idx">04</span><span>Who we work with</span></a></li>
+          <li><a href="/#why-us" class="drawer-link"><span class="drawer-idx">05</span><span>Fees &amp; why us</span></a></li>
+          <li><a href="/#faq" class="drawer-link"><span class="drawer-idx">06</span><span>FAQ</span></a></li>
+        </ul>
+      </nav>
+      <div class="drawer-footer">
+        <a class="btn-primary btn-block" href="/#enquiry">
+          <span>Contact Us</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+        <p class="drawer-meta">UK Influencer Marketing Agency · Fitness &amp; Combat Sports</p>
+      </div>
+    </div>
+  </div>
 
   <main id="main-content">
     <section class="legal-hero">
@@ -229,24 +264,53 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-left">
+  <footer class="site-footer rd-footer">
+    <div class="container rd-footer__grid">
+      <div class="footer-left rd-footer__brand">
         <a href="/" class="footer-logo-link" aria-label="The Elevate Framework home">
           <img class="footer-logo" src="/assets/tef-logo-stacked.png" alt="The Elevate Framework" width="220" height="183" loading="lazy" decoding="async">
         </a>
-        <p class="footer-legal">&copy; 2026 The Elevate Framework Ltd. Registered in England and Wales, company number 16634888.</p>
+        <p class="rd-footer__desc">UK influencer marketing agency connecting supplement, activewear, gym equipment and fight gear brands with trusted trainers, coaches and athletes.</p>
+        <a class="rd-footer__email" href="mailto:alim.miah@theelevateframework.com">alim.miah&#64;theelevateframework.com</a>
       </div>
-      <div class="footer-right">
-      <nav class="footer-links" aria-label="Site pages">
-        <a href="/influencer-marketing-for-brands/">For brands</a>
-        <a href="/creators/">For creators</a>
-        <a href="/faq/" aria-current="page">FAQ</a>
-        <a href="/privacy/">Privacy notice</a>
-        <a href="/terms/">Website terms</a>
+      <nav class="rd-footer__col" aria-label="Explore">
+        <h2 class="rd-footer__h">Explore</h2>
+        <ul>
+          <li><a href="/#challenge">The challenge</a></li>
+          <li><a href="/#process">How it works</a></li>
+          <li><a href="/#services">What we do</a></li>
+          <li><a href="/#brands">Who we work with</a></li>
+          <li><a href="/#why-us">Fees &amp; why us</a></li>
+        </ul>
       </nav>
+      <nav class="rd-footer__col" aria-label="More">
+        <h2 class="rd-footer__h">More</h2>
+        <ul>
+          <li><a href="/influencer-marketing-for-brands/">For brands</a></li>
+          <li><a href="/creators/">For creators</a></li>
+          <li><a href="/faq/" aria-current="page">FAQ</a></li>
+          <li><a href="/#enquiry">Brand enquiry</a></li>
+          <li><a href="/#enquiry-creator">Creator application</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-links rd-footer__col" aria-label="Site pages">
+        <h2 class="rd-footer__h">Legal</h2>
+        <ul>
+          <li><a href="/privacy/">Privacy notice</a></li>
+          <li><a href="/terms/">Website terms</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container rd-footer__bottom">
+      <p class="footer-legal">&copy; 2026 The Elevate Framework Ltd. Registered in England and Wales, company number 16634888.</p>
+      <div class="footer-right">
+        <button class="motion-toggle" type="button" id="motion-toggle" aria-pressed="false">
+          <span class="motion-dot" aria-hidden="true"></span>
+          <span id="motion-toggle-text">Motion: On</span>
+        </button>
       </div>
     </div>
   </footer>
+  <script src="/assets/app.js" defer></script>
 </body>
 </html>
