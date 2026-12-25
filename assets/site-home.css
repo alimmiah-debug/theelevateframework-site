@@ -2834,3 +2834,18 @@ picture { display: contents; }
    while it starts up, which collapses the form area. Keep the iframes in the layout instead.
    The inactive tab stays hidden through its panel's own visibility rule. */
 #enquiry .enquiry-form-frame iframe { position: relative !important; left: auto !important; }
+
+/* Hero speed: the H1 and the hero paragraph render straight away, fully visible,
+   with no fade, slide or delay. The eyebrow, buttons, bullets, panel, canvas and
+   scroll reveals keep their entrance motion. */
+.mx-on .hero-title .tl-inner,
+.mx-on.mx-hero-in .hero-title .tl-inner {
+  transform: none;
+  transition: none;
+}
+.mx-on .hero-lead,
+.mx-on.mx-hero-in .hero-lead {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
