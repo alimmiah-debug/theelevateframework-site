@@ -2808,3 +2808,29 @@ picture { display: contents; }
 .legal-toc ol { row-gap: 0; }
 .brand-mark { min-height: 44px; }
 .contact-email-link { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Lazy-loaded enquiry forms: reserve the height each GoHighLevel form ends up at,
+   so the page does not jump when the forms load. Heights measured per screen width. */
+#inline-c5gxI1ZpnwSVWO3d3HZP { min-height: 1189px !important; }
+#inline-J8ciuOmDgJycAmAT9AOK { min-height: 1455px; }
+@media (max-width: 1023px) and (min-width: 761px) {
+  #inline-c5gxI1ZpnwSVWO3d3HZP { min-height: 1169px !important; }
+  #inline-J8ciuOmDgJycAmAT9AOK { min-height: 1435px; }
+}
+@media (max-width: 760px) {
+  #inline-c5gxI1ZpnwSVWO3d3HZP { min-height: 1189px !important; }
+  #inline-J8ciuOmDgJycAmAT9AOK { min-height: 1455px; }
+}
+@media (max-width: 480px) {
+  #inline-c5gxI1ZpnwSVWO3d3HZP { min-height: 1238px !important; }
+  #inline-J8ciuOmDgJycAmAT9AOK { min-height: 1561px; }
+}
+@media (max-width: 340px) {
+  #inline-c5gxI1ZpnwSVWO3d3HZP { min-height: 1394px !important; }
+  #inline-J8ciuOmDgJycAmAT9AOK { min-height: 1631px; }
+}
+
+/* The GoHighLevel embed script briefly hides each form iframe (position:absolute, left:-9999px)
+   while it starts up, which collapses the form area. Keep the iframes in the layout instead.
+   The inactive tab stays hidden through its panel's own visibility rule. */
+#enquiry .enquiry-form-frame iframe { position: relative !important; left: auto !important; }

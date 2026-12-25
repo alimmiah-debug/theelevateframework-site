@@ -661,19 +661,78 @@
             <div class="enquiry-panel" role="tabpanel" id="panel-brand" aria-labelledby="tab-brand" tabindex="0">
               <p class="enquiry-line">Tell us about your brand and we&rsquo;ll match you with fitness and combat sports creators.</p>
               <div class="enquiry-form-frame">
-                <iframe src="https://api.leadconnectorhq.com/widget/form/c5gxI1ZpnwSVWO3d3HZP" style="width:100%;height:100%;min-height:1100px;border:none;border-radius:12px" id="inline-c5gxI1ZpnwSVWO3d3HZP" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="Brand Enquiry - The Elevate Framework" data-height="1098" data-layout-iframe-id="inline-c5gxI1ZpnwSVWO3d3HZP" data-form-id="c5gxI1ZpnwSVWO3d3HZP" data-cookie-consent="true" data-cookie-consent-provider="auto" title="Brand Enquiry - The Elevate Framework"></iframe>
+                <iframe data-src="https://api.leadconnectorhq.com/widget/form/c5gxI1ZpnwSVWO3d3HZP" style="width:100%;height:100%;min-height:1100px;border:none;border-radius:12px" id="inline-c5gxI1ZpnwSVWO3d3HZP" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="Brand Enquiry - The Elevate Framework" data-height="1098" data-layout-iframe-id="inline-c5gxI1ZpnwSVWO3d3HZP" data-form-id="c5gxI1ZpnwSVWO3d3HZP" data-cookie-consent="true" data-cookie-consent-provider="auto" title="Brand Enquiry - The Elevate Framework"></iframe>
               </div>
+                <noscript><p class="enquiry-line">The enquiry form needs JavaScript. You can <a href="https://api.leadconnectorhq.com/widget/form/c5gxI1ZpnwSVWO3d3HZP">open the brand enquiry form</a> instead, or email <a href="mailto:alim.miah@theelevateframework.com">alim.miah&#64;theelevateframework.com</a>.</p></noscript>
             </div>
 
             <div class="enquiry-panel is-inactive" role="tabpanel" id="panel-creator" aria-labelledby="tab-creator" tabindex="0">
               <span class="enquiry-anchor" id="enquiry-creator" aria-hidden="true"></span>
               <p class="enquiry-line">Apply to be matched with brands in fitness and combat sports.</p>
               <div class="enquiry-form-frame">
-                <iframe src="https://api.leadconnectorhq.com/widget/form/J8ciuOmDgJycAmAT9AOK" style="width:100%;height:100%;border:none;border-radius:12px" id="inline-J8ciuOmDgJycAmAT9AOK" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="Creator Application - The Elevate Framework" data-height="1098" data-layout-iframe-id="inline-J8ciuOmDgJycAmAT9AOK" data-form-id="J8ciuOmDgJycAmAT9AOK" data-cookie-consent="true" data-cookie-consent-provider="auto" title="Creator Application - The Elevate Framework"></iframe>
+                <iframe data-src="https://api.leadconnectorhq.com/widget/form/J8ciuOmDgJycAmAT9AOK" style="width:100%;height:100%;border:none;border-radius:12px" id="inline-J8ciuOmDgJycAmAT9AOK" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="Creator Application - The Elevate Framework" data-height="1098" data-layout-iframe-id="inline-J8ciuOmDgJycAmAT9AOK" data-form-id="J8ciuOmDgJycAmAT9AOK" data-cookie-consent="true" data-cookie-consent-provider="auto" title="Creator Application - The Elevate Framework"></iframe>
               </div>
+                <noscript><p class="enquiry-line">The application form needs JavaScript. You can <a href="https://api.leadconnectorhq.com/widget/form/J8ciuOmDgJycAmAT9AOK">open the creator application form</a> instead, or email <a href="mailto:alim.miah@theelevateframework.com">alim.miah&#64;theelevateframework.com</a>.</p></noscript>
             </div>
           </div>
-          <script src="https://link.msgsndr.com/js/form_embed.js"></script>
+          <script>
+          /* Load the GoHighLevel forms only when the visitor scrolls near the enquiry section,
+             so the forms and their scripts do not slow down the first view of the page.
+             The iframes keep their reserved heights, so nothing jumps when they load. */
+          (function () {
+            var section = document.getElementById('enquiry');
+            if (!section) return;
+            var loaded = false;
+            var formHashes = ['#enquiry', '#enquiry-creator', '#brand-enquiry'];
+
+            function loadForms() {
+              if (loaded) return;
+              loaded = true;
+              var frames = section.querySelectorAll('iframe[data-src]');
+              Array.prototype.forEach.call(frames, function (frame) {
+                frame.setAttribute('src', frame.getAttribute('data-src'));
+                frame.removeAttribute('data-src');
+              });
+              var s = document.createElement('script');
+              s.src = 'https://link.msgsndr.com/js/form_embed.js';
+              s.async = false;
+              document.body.appendChild(s);
+            }
+
+            function hashWantsForm() {
+              return formHashes.indexOf(window.location.hash) !== -1;
+            }
+
+            // Arrived by an anchor link straight to the form section.
+            if (hashWantsForm()) { loadForms(); return; }
+
+            // Anchor jumps and tab switches that point at the form section.
+            window.addEventListener('hashchange', function () { if (hashWantsForm()) loadForms(); });
+            document.addEventListener('click', function (e) {
+              var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+              if (!a) return;
+              var href = a.getAttribute('href') || '';
+              var hash = href.charAt(0) === '#' ? href : (href.indexOf('/#') !== -1 ? href.slice(href.indexOf('/#') + 1) : '');
+              if (formHashes.indexOf(hash) !== -1) loadForms();
+            }, true);
+
+            if (!('IntersectionObserver' in window)) {
+              if (document.readyState === 'complete') loadForms();
+              else window.addEventListener('load', loadForms);
+              return;
+            }
+            var io = new IntersectionObserver(function (entries) {
+              for (var i = 0; i < entries.length; i++) {
+                if (entries[i].isIntersecting) {
+                  loadForms();
+                  io.disconnect();
+                  break;
+                }
+              }
+            }, { rootMargin: '600px 0px 600px 0px', threshold: 0 });
+            io.observe(section);
+          })();
+          </script>
           <script>
           (function () {
             var block = document.getElementById('brand-enquiry');
