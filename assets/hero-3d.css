@@ -43,3 +43,20 @@ html.reduced-motion body .hero.hero-3d-on .hero-canvas { opacity: 0 !important; 
 @media (prefers-reduced-motion: reduce) {
   .hero-3d { transition: none; }
 }
+
+/* v2: phones and tablets (<=1024px). Drop the ring lines and particles behind the
+   intro, and put the small static mark at the top right, beside the eyebrow line. */
+@media (max-width: 1024px) {
+  html body .hero .hero-canvas,
+  html.reduced-motion body .hero .hero-canvas,
+  html body .hero .hero-grid-overlay { opacity: 0 !important; visibility: hidden; }
+  .hero-3d-fallback {
+    width: 44px;
+    right: 20px;
+    top: 94px;
+    opacity: 0.85;
+  }
+}
+@media (min-width: 761px) and (max-width: 1024px) {
+  .hero-3d-fallback { width: 60px; right: 40px; top: 106px; opacity: 0.85; }
+}
