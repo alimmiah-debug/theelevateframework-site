@@ -1,0 +1,4 @@
+Contact: mailto:alim.miah@theelevateframework.com
+Expires: 2027-12-28T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://theelevateframework.com/.well-known/security.txt
